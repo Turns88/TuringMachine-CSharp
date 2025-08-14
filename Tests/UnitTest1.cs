@@ -1,4 +1,6 @@
-﻿namespace Tests;
+﻿using TuringMachine_CSharp;
+
+namespace Tests;
 
 /*Turing machine
 Reads a tape of 1s and 0s (collection) that runs in one direction
@@ -15,15 +17,44 @@ public class TuringMachineTests
     [SetUp]
     public void Setup()
     {
-        List<int> tape = [1, 0, 0, 1, 1, 0, 1, 1, 1];
-        TuringMachine tm = new TuringMachine(tape);
+
 
     }
 
     [Test]
-    public void Test1()
+    public void CanReturnEachValueOnTape()
     {
-        int x = 10;
-        Assert.That(x, Is.EqualTo(20));
+        List<int> tape = [1, 0, 0, 1, 1, 0, 1, 1, 1];
+        TuringMachine tm = new TuringMachine(tape);
+        List<int> output = tm.Process();
+
+        Assert.That(output, Is.EqualTo(tape));
+    }
+    [Test]
+    public void CanTransitionBetweenStateAandB()
+    {
+        List<int> tape = [1];
+        TuringMachine tm = new TuringMachine(tape);
+        tm.Start();
+        ITuringMachineState actualEndState = tm.CurrentState;
+        Assert.That(actualEndState, Is.TypeOf<TuringMachineStateB>());
+    }
+    [Test]
+    public void CanTransitionBetweenStateBandC()
+    {
+        List<int> tape = [1, 1,1];
+        TuringMachine tm = new TuringMachine(tape);
+        tm.Start();
+        ITuringMachineState actualEndState = tm.CurrentState;
+        Assert.That(actualEndState, Is.TypeOf<TuringMachineStateC>());
+    }
+    [Test]
+    public void MachineTerminatesAtStateC()
+    {
+        List<int> tape = [1, 1,1,0,1];
+        TuringMachine tm = new TuringMachine(tape);
+        tm.Start();
+        ITuringMachineState actualEndState = tm.CurrentState;
+        Assert.That(actualEndState, Is.TypeOf<TuringMachineStateC>());
     }
 }
